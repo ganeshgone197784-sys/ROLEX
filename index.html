@@ -1,0 +1,273 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>ROLEX — A Crown For Every Wrist</title>
+<meta name="description" content="An unofficial concept showcase for ROLEX timepieces — collection, heritage and reviews." />
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>♛</text></svg>" />
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;0,600;0,700;0,800;1,500&family=Jost:wght@300;400;500;600&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+
+<link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+<!-- ============ PRELOADER ============ -->
+<div id="preloader" aria-hidden="true">
+  <div class="preload-crown">♛</div>
+  <div class="preload-bar"><span></span></div>
+</div>
+
+<!-- ============ CUSTOM CURSOR ============ -->
+<div class="cursor-dot" id="cursorDot"></div>
+
+<!-- ============ NAV ============ -->
+<header class="nav" id="siteNav">
+  <div class="nav-inner">
+    <a href="#home" class="brand" data-tilt-ignore>
+      <span class="brand-mark">♛</span>
+      <span class="brand-word">ROLEX</span>
+    </a>
+    <nav class="nav-links" id="navLinks">
+      <a href="#home" class="nav-link active">Home</a>
+      <a href="#collection" class="nav-link">Collection</a>
+      <a href="#craft" class="nav-link">Movement</a>
+      <a href="#worn" class="nav-link">Worn By</a>
+      <a href="#about" class="nav-link">About</a>
+      <a href="#reviews" class="nav-link">Reviews</a>
+      <a href="#contact" class="nav-link">Contact</a>
+    </nav>
+    <button class="nav-toggle" id="navToggle" aria-label="Toggle menu">
+      <span></span><span></span><span></span>
+    </button>
+  </div>
+</header>
+
+<!-- ============ HERO (HOME) ============ -->
+<!--
+  NOTE: per brief, the home tab intentionally has NO background image.
+  The only motion here is a canvas bezel/second-hand animation that is
+  driven strictly by scroll position (see script.js) — it does not run
+  on a timer and it does not react to clicks, so nothing new appears
+  or animates on the home tab when a visitor merely clicks around.
+-->
+<section id="home" class="hero">
+  <canvas id="heroCanvas" aria-hidden="true"></canvas>
+  <div class="hero-content">
+    <p class="eyebrow">Oyster Perpetual · Geneva</p>
+    <h1 class="hero-title">
+      A Crown<br/>
+      For <em>Every</em> Wrist
+    </h1>
+    <p class="hero-sub">A concept showcase of the world's most recognised timepieces —
+      built for the wearer who measures time by what they've done with it.</p>
+    <div class="hero-cta">
+      <a href="#collection" class="btn btn-solid">Explore the Collection</a>
+      <a href="#contact" class="btn btn-ghost">Book a Viewing</a>
+    </div>
+  </div>
+  <a href="#collection" class="scroll-cue" aria-label="Scroll down">
+    <span></span> Scroll
+  </a>
+</section>
+
+<!-- ============ MARQUEE BEZEL STRIP ============ -->
+<div class="marquee-strip" aria-hidden="true">
+  <div class="marquee-track">
+    <span>OYSTER PERPETUAL</span><span>✦</span>
+    <span>SUBMARINER</span><span>✦</span>
+    <span>DATEJUST</span><span>✦</span>
+    <span>GMT-MASTER II</span><span>✦</span>
+    <span>DAY-DATE</span><span>✦</span>
+    <span>COSMOGRAPH DAYTONA</span><span>✦</span>
+    <span>SKY-DWELLER</span><span>✦</span>
+    <span>OYSTER PERPETUAL</span><span>✦</span>
+    <span>SUBMARINER</span><span>✦</span>
+    <span>DATEJUST</span><span>✦</span>
+    <span>GMT-MASTER II</span><span>✦</span>
+    <span>DAY-DATE</span><span>✦</span>
+    <span>COSMOGRAPH DAYTONA</span><span>✦</span>
+    <span>SKY-DWELLER</span><span>✦</span>
+  </div>
+</div>
+
+<!-- ============ COLLECTION (dynamic render target) ============ -->
+<section id="collection" class="section collection">
+  <div class="section-head">
+    <p class="eyebrow">The Collection</p>
+    <h2 class="section-title">Five References. One Standard.</h2>
+    <p class="section-lede">Every model below is rendered dynamically from a single dataset —
+      edit <code>script.js</code> and the grid, filters and detail panels update themselves.</p>
+  </div>
+
+  <div class="filter-row" id="filterRow">
+    <button class="chip active" data-filter="all">All</button>
+    <button class="chip" data-filter="sport">Sport</button>
+    <button class="chip" data-filter="classic">Classic</button>
+    <button class="chip" data-filter="complication">Complication</button>
+  </div>
+
+  <div class="product-grid" id="productGrid"><!-- injected by script.js --></div>
+</section>
+
+<!-- ============ MOVEMENT / BEFORE-AFTER ============ -->
+<section id="craft" class="section craft">
+  <div class="section-head">
+    <p class="eyebrow">Inside The Case</p>
+    <h2 class="section-title">A Century Between These Two Frames</h2>
+    <p class="section-lede">Drag the divider — left is 1926, right is the in-house calibre ticking today.</p>
+  </div>
+
+  <div class="ba-slider" id="baSlider">
+    <div class="ba-after">
+      <img src="https://images.unsplash.com/photo-1633451238208-11c8e6c1fed4?auto=format&fit=crop&w=1600&q=80" alt="Macro detail of a modern automatic watch movement, gear train and balance wheel" loading="lazy"/>
+      <span class="ba-tag ba-tag-after">Modern Calibre</span>
+    </div>
+    <div class="ba-before" id="baBefore">
+      <img src="https://images.unsplash.com/photo-1547996160-81dfa63595aa?auto=format&fit=crop&w=1600&q=80" alt="A vintage Rolex watch resting on the pages of an old book" loading="lazy"/>
+      <span class="ba-tag ba-tag-before">1926 Oyster</span>
+    </div>
+    <div class="ba-handle" id="baHandle">
+      <span class="ba-grip">⟷</span>
+    </div>
+  </div>
+  <p class="ba-credit">Photos via <a href="https://unsplash.com/@luk10" target="_blank" rel="noopener">Lukas Tennie</a> and
+    <a href="https://unsplash.com/@ryanwaring" target="_blank" rel="noopener">Ryan Waring</a> on Unsplash.</p>
+</section>
+
+<!-- ============ WORN BY THE WORLD — MASONRY + LIGHTBOX ============ -->
+<section id="worn" class="section worn">
+  <div class="section-head">
+    <p class="eyebrow">Worn By The World</p>
+    <h2 class="section-title">On The Wrists That Carry It</h2>
+    <p class="section-lede">A quiet gallery of people wearing theirs. Tap any frame to open it full-size.</p>
+  </div>
+
+  <div class="masonry" id="masonryGrid"><!-- injected by script.js --></div>
+</section>
+
+<div class="lightbox" id="lightbox">
+  <button class="lightbox-close" id="lightboxClose" aria-label="Close">✕</button>
+  <img id="lightboxImg" src="" alt="" />
+  <p id="lightboxCaption"></p>
+</div>
+
+<!-- ============ ABOUT ============ -->
+<section id="about" class="section about">
+  <div class="about-grid">
+    <div class="about-media">
+      <img src="https://images.unsplash.com/photo-1600003014755-ba31aa59c4b6?auto=format&fit=crop&w=1400&q=80" alt="Watches displayed in a luxury boutique window" loading="lazy" />
+      <div class="about-media-badge">Est. 1905 · Geneva</div>
+    </div>
+    <div class="about-copy">
+      <p class="eyebrow">About This Page</p>
+      <h2 class="section-title">Why I Built This</h2>
+      <p>I'm a front-end developer who likes tearing apart luxury brand sites to see what makes
+        them feel expensive — the restraint, the pacing, the way a page never rushes you.
+        This project is my study of that: a single-file build with dynamic product rendering,
+        scroll-aware canvas work, a real before/after comparison, and a lightboxed gallery,
+        all hand-coded in vanilla HTML, CSS and JavaScript so it drops straight onto GitHub Pages.</p>
+      <p>Every timepiece image and every lifestyle photograph on this page is sourced from
+        <a href="https://unsplash.com" target="_blank" rel="noopener">Unsplash</a> and linked
+        back to its photographer. Nothing here is an official Rolex property — it's a fan-made
+        front-end showcase, not a storefront.</p>
+      <div class="about-stats">
+        <div><strong>7</strong><span>Unsplash photographs</span></div>
+        <div><strong>5</strong><span>Reference models</span></div>
+        <div><strong>100%</strong><span>Vanilla JS</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ REVIEWS ============ -->
+<section id="reviews" class="section reviews">
+  <div class="section-head">
+    <p class="eyebrow">Reviews</p>
+    <h2 class="section-title">What Owners Say</h2>
+  </div>
+  <div class="review-track" id="reviewTrack"><!-- injected by script.js --></div>
+  <div class="review-dots" id="reviewDots"></div>
+</section>
+
+<!-- ============ CONTACT ============ -->
+<section id="contact" class="section contact">
+  <div class="contact-grid">
+    <div class="contact-copy">
+      <p class="eyebrow">Contact</p>
+      <h2 class="section-title">Book A Private Viewing</h2>
+      <p>Leave your details and preferred reference below. This is a static demo form —
+        wire the <code>id="contactForm"</code> element up to your backend or a service like
+        Formspree before going live.</p>
+      <ul class="contact-list">
+        <li><span>Boutique</span> 12 Rue du Rhône, Geneva, Switzerland</li>
+        <li><span>Hours</span> Mon – Sat, 10:00 – 19:00</li>
+        <li><span>Email</span> concierge@example-boutique.com</li>
+        <li><span>Phone</span> +41 22 000 00 00</li>
+      </ul>
+    </div>
+    <form class="contact-form" id="contactForm">
+      <div class="form-row">
+        <label>Full name
+          <input type="text" name="name" required placeholder="Jordan Reyes" />
+        </label>
+        <label>Email
+          <input type="email" name="email" required placeholder="jordan@email.com" />
+        </label>
+      </div>
+      <label>Reference of interest
+        <select name="reference">
+          <option>Submariner Date</option>
+          <option>Datejust 41</option>
+          <option>GMT-Master II</option>
+          <option>Day-Date 40</option>
+          <option>Cosmograph Daytona</option>
+        </select>
+      </label>
+      <label>Message
+        <textarea name="message" rows="4" placeholder="Tell us what you're looking for…"></textarea>
+      </label>
+      <button type="submit" class="btn btn-solid full">Request A Viewing</button>
+      <p class="form-note" id="formNote"></p>
+    </form>
+  </div>
+</section>
+
+<!-- ============ FOOTER ============ -->
+<footer class="footer">
+  <div class="footer-grid">
+    <div>
+      <a href="#home" class="brand brand-footer">
+        <span class="brand-mark">♛</span><span class="brand-word">ROLEX</span>
+      </a>
+      <p>A concept fan-site. Not an official Rolex property.</p>
+    </div>
+    <div>
+      <h4>Explore</h4>
+      <a href="#collection">Collection</a>
+      <a href="#craft">Movement</a>
+      <a href="#worn">Worn By</a>
+      <a href="#about">About</a>
+    </div>
+    <div>
+      <h4>Reach Us</h4>
+      <a href="#reviews">Reviews</a>
+      <a href="#contact">Contact</a>
+    </div>
+    <div>
+      <h4>Photography</h4>
+      <a href="https://unsplash.com" target="_blank" rel="noopener">Unsplash.com</a>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <span>© <span id="year"></span> ROLEX Concept Showcase.</span>
+    <span class="made-by">Made with ♛ by <strong>GG Coder</strong></span>
+  </div>
+</footer>
+
+<script src="script.js"></script>
+</body>
+</html>
