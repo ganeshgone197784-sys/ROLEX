@@ -1,0 +1,484 @@
+  html, body {
+    margin: 0;
+    padding: 0;
+    background: #07110c;
+  }
+  #scroll-container {
+    position: relative;
+    height: 600vh;
+  }
+  #stage {
+    position: sticky;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100vh;
+    overflow: hidden;
+    background: #000;
+  }
+  #seq-canvas {
+    display: block;
+    width: 100%;
+    height: 100%;
+  }
+  :root{
+    --noir:#07110c;
+    --forest:#0d2f22;
+    --forest-deep:#0a2419;
+    --gold:#c9a35c;
+    --gold-bright:#e9cd8f;
+    --parchment:#efe8d8;
+    --ink:#191a15;
+    --line: rgba(201,163,92,0.35);
+  }
+
+  #scroll-container{ background:#000; }
+
+  .stage-caption{
+    position:absolute;
+    inset:0;
+    display:flex;
+    flex-direction:column;
+    align-items:center;
+    justify-content:center;
+    text-align:center;
+    color:var(--gold-bright);
+    pointer-events:none;
+    padding:0 24px;
+  }
+  .stage-caption .eyebrow{
+    font-family:'Jost',sans-serif;
+    letter-spacing:0.45em;
+    font-size:12px;
+    text-transform:uppercase;
+    color:var(--gold);
+    margin-bottom:22px;
+  }
+  .stage-caption h1{
+    font-family:'Cinzel',serif;
+    font-weight:600;
+    font-size:clamp(40px,9vw,110px);
+    letter-spacing:0.28em;
+    margin:0 0 22px 6px;
+    color:#f4ead0;
+    text-shadow:0 0 40px rgba(233,205,143,0.25);
+  }
+  .stage-caption p{
+    font-family:'EB Garamond',serif;
+    font-style:italic;
+    font-size:19px;
+    color:rgba(239,232,216,0.75);
+    margin:0;
+  }
+
+  .site{
+    font-family:'EB Garamond',serif;
+    color:var(--parchment);
+    background:var(--noir);
+    position:relative;
+    z-index:2;
+  }
+  .site *{ box-sizing:border-box; }
+  .wrap{
+    max-width:1180px;
+    margin:0 auto;
+    padding:0 32px;
+  }
+  .eyebrow-label{
+    font-family:'Jost',sans-serif;
+    letter-spacing:0.4em;
+    text-transform:uppercase;
+    font-size:12px;
+    color:var(--gold);
+  }
+  h2.section-title{
+    font-family:'Cinzel',serif;
+    font-weight:600;
+    font-size:clamp(30px,4.2vw,52px);
+    letter-spacing:0.04em;
+    color:#f4ead0;
+    margin:14px 0 0;
+  }
+
+  /* fluted bezel divider — signature motif */
+  .fluted{
+    height:22px;
+    width:100%;
+    background:repeating-linear-gradient(
+      90deg,
+      rgba(201,163,92,0.55) 0px,
+      rgba(201,163,92,0.55) 2px,
+      transparent 2px,
+      transparent 10px
+    );
+    opacity:0.6;
+  }
+  .fluted.dark{ opacity:0.35; }
+
+  /* ===== About ===== */
+  .about{
+    padding:130px 0 110px;
+  }
+  .about .grid{
+    display:grid;
+    grid-template-columns: 0.85fr 1.15fr;
+    gap:64px;
+    align-items:center;
+    margin-top:46px;
+  }
+  .about figure{
+    margin:0;
+    position:relative;
+    border:1px solid var(--line);
+    padding:14px;
+  }
+  .about figure img{
+    display:block;
+    width:100%;
+    height:560px;
+    object-fit:cover;
+    filter:saturate(0.92) contrast(1.03);
+  }
+  .about figcaption{
+    font-family:'Jost',sans-serif;
+    font-size:11px;
+    letter-spacing:0.25em;
+    text-transform:uppercase;
+    color:var(--gold);
+    margin-top:14px;
+    text-align:center;
+  }
+  .about .copy p{
+    font-size:19px;
+    line-height:1.85;
+    color:rgba(239,232,216,0.85);
+    margin:0 0 22px;
+  }
+  .about .copy p:first-of-type::first-letter{
+    font-family:'Cinzel',serif;
+    font-size:64px;
+    float:left;
+    line-height:0.8;
+    padding:8px 12px 0 0;
+    color:var(--gold-bright);
+  }
+  .stat-row{
+    display:flex;
+    gap:48px;
+    margin-top:38px;
+    border-top:1px solid var(--line);
+    padding-top:28px;
+  }
+  .stat-row div{ flex:1; }
+  .stat-row strong{
+    display:block;
+    font-family:'Cinzel',serif;
+    font-size:30px;
+    color:var(--gold-bright);
+  }
+  .stat-row span{
+    font-family:'Jost',sans-serif;
+    font-size:11px;
+    letter-spacing:0.18em;
+    text-transform:uppercase;
+    color:rgba(239,232,216,0.6);
+  }
+
+  /* ===== Timepieces ===== */
+  .timepieces{
+    background:linear-gradient(180deg, var(--noir) 0%, var(--forest-deep) 100%);
+    padding:110px 0 120px;
+    text-align:center;
+  }
+  .timepieces .lead{
+    max-width:640px;
+    margin:20px auto 0;
+    font-size:18px;
+    line-height:1.8;
+    color:rgba(239,232,216,0.75);
+  }
+  .watch-grid{
+    margin-top:64px;
+    display:grid;
+    grid-template-columns:repeat(4,1fr);
+    gap:2px;
+    background:var(--line);
+  }
+  .watch-card{
+    background:var(--noir);
+    padding:28px 22px 34px;
+    text-align:left;
+    transition:transform .5s ease, background .5s ease;
+  }
+  .watch-card:hover{ background:#0c1a13; transform:translateY(-6px); }
+  .watch-card .frame{
+    overflow:hidden;
+    aspect-ratio: 4/5;
+  }
+  .watch-card img{
+    width:100%;
+    height:100%;
+    object-fit:cover;
+    display:block;
+    transition:transform .8s ease;
+  }
+  .watch-card:hover img{ transform:scale(1.06); }
+  .watch-card .ref{
+    font-family:'Jost',sans-serif;
+    font-size:10px;
+    letter-spacing:0.2em;
+    color:var(--gold);
+    text-transform:uppercase;
+    margin-top:20px;
+  }
+  .watch-card h3{
+    font-family:'Cinzel',serif;
+    font-weight:600;
+    font-size:21px;
+    color:#f4ead0;
+    margin:8px 0 6px;
+  }
+  .watch-card p{
+    font-size:15px;
+    color:rgba(239,232,216,0.65);
+    margin:0;
+    line-height:1.6;
+  }
+
+  /* ===== Brands we love ===== */
+  .brands{
+    background:var(--forest-deep);
+    padding:100px 0;
+    text-align:center;
+    border-top:1px solid var(--line);
+    border-bottom:1px solid var(--line);
+  }
+  .brands .lead{
+    max-width:600px;
+    margin:18px auto 0;
+    font-size:17px;
+    color:rgba(239,232,216,0.7);
+  }
+  .brand-row{
+    margin-top:56px;
+    display:flex;
+    flex-wrap:wrap;
+    justify-content:center;
+    gap:0;
+  }
+  .brand-row span{
+    font-family:'Cinzel',serif;
+    font-size:clamp(18px,2.4vw,26px);
+    letter-spacing:0.12em;
+    color:rgba(244,234,208,0.55);
+    padding:16px 36px;
+    border-right:1px solid var(--line);
+    transition:color .3s ease;
+  }
+  .brand-row span:last-child{ border-right:none; }
+  .brand-row span:hover{ color:var(--gold-bright); }
+
+  /* ===== Him / Her ===== */
+  .wearers{
+    padding:120px 0;
+    text-align:center;
+  }
+  .wearers .lead{
+    max-width:600px;
+    margin:18px auto 0;
+    font-size:18px;
+    color:rgba(239,232,216,0.75);
+  }
+  .wearer-grid{
+    margin-top:60px;
+    display:grid;
+    grid-template-columns:1fr 1fr;
+    gap:2px;
+    background:var(--line);
+  }
+  .wearer-card{
+    position:relative;
+    background:var(--noir);
+    aspect-ratio: 3/4;
+    overflow:hidden;
+  }
+  .wearer-card img{
+    width:100%;
+    height:100%;
+    object-fit:cover;
+    filter:grayscale(0.15) contrast(1.05);
+    transition:transform 1s ease;
+  }
+  .wearer-card:hover img{ transform:scale(1.05); }
+  .wearer-card .tag{
+    position:absolute;
+    left:28px;
+    bottom:28px;
+    text-align:left;
+    background:rgba(7,17,12,0.55);
+    backdrop-filter:blur(2px);
+    padding:14px 20px;
+    border-left:2px solid var(--gold);
+  }
+  .wearer-card .tag .eyebrow-label{ display:block; }
+  .wearer-card .tag h3{
+    font-family:'Cinzel',serif;
+    color:#f4ead0;
+    font-size:24px;
+    margin:6px 0 0;
+  }
+
+  /* ===== Reviews ===== */
+  .reviews{
+    background:linear-gradient(180deg, var(--forest-deep) 0%, var(--noir) 100%);
+    padding:110px 0 120px;
+    text-align:center;
+  }
+  .review-grid{
+    margin-top:56px;
+    display:grid;
+    grid-template-columns:repeat(3,1fr);
+    gap:40px;
+    text-align:left;
+  }
+  .review-card{
+    border:1px solid var(--line);
+    padding:36px 30px;
+  }
+  .review-card .quote-mark{
+    font-family:'Cinzel',serif;
+    font-size:52px;
+    color:var(--gold);
+    line-height:0.5;
+    display:block;
+    margin-bottom:18px;
+  }
+  .review-card p.quote{
+    font-size:17px;
+    line-height:1.75;
+    color:rgba(239,232,216,0.85);
+    font-style:italic;
+    min-height:150px;
+  }
+  .review-card .stars{
+    color:var(--gold-bright);
+    letter-spacing:4px;
+    font-size:14px;
+    margin-bottom:10px;
+    display:block;
+  }
+  .review-card .who{
+    margin-top:20px;
+    padding-top:16px;
+    border-top:1px solid var(--line);
+    font-family:'Jost',sans-serif;
+    font-size:12px;
+    letter-spacing:0.1em;
+    text-transform:uppercase;
+    color:var(--gold);
+  }
+  .review-card .who span{
+    display:block;
+    font-family:'EB Garamond',serif;
+    font-style:normal;
+    text-transform:none;
+    letter-spacing:0;
+    font-size:15px;
+    color:rgba(239,232,216,0.55);
+    margin-top:2px;
+  }
+
+  /* ===== Contact / footer ===== */
+  .contact{
+    background:var(--forest-deep);
+    padding:100px 0 40px;
+  }
+  .contact .grid{
+    display:grid;
+    grid-template-columns:1.2fr 1fr 1fr;
+    gap:56px;
+    margin-top:56px;
+  }
+  .contact h4{
+    font-family:'Jost',sans-serif;
+    letter-spacing:0.2em;
+    text-transform:uppercase;
+    font-size:12px;
+    color:var(--gold);
+    margin:0 0 20px;
+  }
+  .contact p, .contact a{
+    font-size:16px;
+    line-height:1.9;
+    color:rgba(239,232,216,0.8);
+    text-decoration:none;
+    margin:0 0 10px;
+    display:block;
+  }
+  .contact a:hover{ color:var(--gold-bright); }
+  .contact form{
+    display:flex;
+    flex-direction:column;
+    gap:14px;
+  }
+  .contact input, .contact textarea{
+    background:transparent;
+    border:none;
+    border-bottom:1px solid var(--line);
+    color:var(--parchment);
+    font-family:'EB Garamond',serif;
+    font-size:16px;
+    padding:10px 2px;
+  }
+  .contact input:focus, .contact textarea:focus{
+    outline:none;
+    border-bottom-color:var(--gold-bright);
+  }
+  .contact button{
+    margin-top:10px;
+    align-self:flex-start;
+    background:transparent;
+    border:1px solid var(--gold);
+    color:var(--gold-bright);
+    font-family:'Jost',sans-serif;
+    letter-spacing:0.2em;
+    text-transform:uppercase;
+    font-size:12px;
+    padding:14px 30px;
+    cursor:pointer;
+    transition:background .3s ease, color .3s ease;
+  }
+  .contact button:hover{
+    background:var(--gold);
+    color:var(--noir);
+  }
+  .foot-bottom{
+    margin-top:80px;
+    padding-top:26px;
+    border-top:1px solid var(--line);
+    display:flex;
+    justify-content:space-between;
+    flex-wrap:wrap;
+    gap:12px;
+    font-family:'Jost',sans-serif;
+    font-size:11px;
+    letter-spacing:0.08em;
+    color:rgba(239,232,216,0.45);
+  }
+  .foot-bottom .crown{ color:var(--gold); }
+
+  @media (max-width: 900px){
+    .about .grid{ grid-template-columns:1fr; }
+    .about figure img{ height:380px; }
+    .watch-grid{ grid-template-columns:repeat(2,1fr); }
+    .wearer-grid{ grid-template-columns:1fr; }
+    .review-grid{ grid-template-columns:1fr; }
+    .contact .grid{ grid-template-columns:1fr; }
+  }
+
+  @media (prefers-reduced-motion: reduce){
+    .watch-card, .watch-card img, .wearer-card img, .watch-card:hover{
+      transition:none !important;
+      transform:none !important;
+    }
+  }
